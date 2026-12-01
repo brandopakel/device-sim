@@ -83,7 +83,7 @@ CommandResult processCommand(Device& device, const std::string& line) {
 bool replayCommands(Device& device, const std::string& filename) {
     std::ifstream file(filename);
     if (!file) {
-        std::cerr << "Could not open trace" << filename << std::endl;
+        std::cerr << "Could not open trace: " << filename << std::endl;
         return false;
     }
 
@@ -117,6 +117,10 @@ bool replayCommands(Device& device, const std::string& filename) {
         if (version == 2) {
             std::istringstream parts(line);
             if (!(parts >> t) || t < previousTime) {
+                std::cerr << "Invalid timestamp at line " << lineNumber << ": " << line << std::endl;
+                return false;
+            }
+            if (parts.peek() !=  ' ' && parts.peek() != '\t') {
                 std::cerr << "Invalid timestamp at line " << lineNumber << ": " << line << std::endl;
                 return false;
             }

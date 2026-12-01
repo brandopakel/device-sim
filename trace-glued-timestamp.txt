@@ -1,0 +1,2 @@
+device-sim-trace 2
+12start

@@ -26,3 +26,10 @@ add_test(
         COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/test_record_timestamps.sh"
         "$<TARGET_FILE:device_sim>"
 )
+add_test(
+        NAME replay_rejects_glued_timestamp
+        COMMAND bash "${CMAKE_CURRENT_SOURCE_DIR}/test_replay_rejects.sh"
+        "$<TARGET_FILE:device_sim>"
+        "${CMAKE_CURRENT_SOURCE_DIR}/trace-glued-timestamp.txt"
+        "Invalid timestamp at line 2: 12start"
+)
